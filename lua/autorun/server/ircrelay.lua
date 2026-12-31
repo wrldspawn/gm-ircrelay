@@ -381,6 +381,8 @@ function Connection:_ProcessLines(lines)
 
 					if not self.FirstReady then
 						self.FirstReady = true
+
+						selenite.util.sleep(0.05)
 						self:SendMessage("PRIVMSG", Config.Channel, string.format("\x01ACTION Server is on map %s\x01", game.GetMap()))
 					end
 				end
