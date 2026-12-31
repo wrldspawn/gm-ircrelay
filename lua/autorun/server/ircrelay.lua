@@ -215,6 +215,7 @@ _M.Connection = _M.Connection or {
 	_realnick = Config.Nick,
 
 	Ready = false,
+	FirstReady = false,
 }
 local Connection = _M.Connection
 
@@ -377,6 +378,11 @@ function Connection:_ProcessLines(lines)
 
 					Log("Connected")
 					_M.BroadcastSystem("Connected")
+
+					if not self.FirstReady then
+						self.FirstReady = true
+						self:SendMessage("PRIVMSG", Config.Channel, string.format("\x01ACTION Server is on map %s\x01", game.GetMap()))
+					end
 				end
 			elseif client then
 				local nick = string.Explode("!", client)[1]
