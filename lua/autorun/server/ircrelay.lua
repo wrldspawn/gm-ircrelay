@@ -285,6 +285,11 @@ local function cmdStatus(channel)
 end
 
 local function cmdPlayers(channel)
+	if player.GetCount() == 0 then
+		Connection:SendMessage("PRIVMSG", channel, "\x1dNothing but us chickens...\x1d")
+		return
+	end
+
 	local plys = {}
 	for _, ply in player.Iterator() do
 		local name = ply:Nick()
