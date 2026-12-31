@@ -278,10 +278,12 @@ local function cmdStatus(channel)
 		mapuptime = string.format("%02i:", curtime.h) .. mapuptime
 	end
 
-	local str = string.format("\x1d%s\x1d - %s - %d/%d players - uptime: %s, map: %s",
-		GetHostName(), game.GetMap(), player.GetCount() + player.GetCountConnecting(), game.MaxPlayers(), uptime, mapuptime)
+	local str = string.format("\x1d%s\x1d - %s - %s", GetHostName(), game.GetMap(), GAMEMODE.Name)
+	local str2 = string.format("%d/%d players - uptime: %s, map: %s - steam://connect/%s",
+		player.GetCount() + player.GetCountConnecting(), game.MaxPlayers(), uptime, mapuptime, game.GetIPAddress())
 
 	Connection:SendMessage("PRIVMSG", channel, str)
+	Connection:SendMessage("PRIVMSG", channel, str2)
 end
 
 local function cmdPlayers(channel)
@@ -521,6 +523,10 @@ hook.Add("PlayerSay", TAG, function(ply, text, isTeam, ...)
 
 	local name = ply:Nick()
 	local color = Util.PlayerColor(ply)
+
+	if text:lower():sub(1, 4) == "!irc" then
+		_M.BroadcastSystem(string.format("%s on %s:%s", Config.Channel, Config.Host, Config.Port))
+	end
 
 	local action = false
 	if text:find("^/me ") then
