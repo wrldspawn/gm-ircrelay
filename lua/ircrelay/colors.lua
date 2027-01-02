@@ -189,8 +189,8 @@ do -- nearest
 end
 
 local PATTERNS = {
-	{"\x03%d%d?",        "c"}, -- foreground
 	{"\x03%d%d?,%d%d?",  "c"}, -- foreground + background
+	{"\x03%d%d?",        "c"}, -- foreground
 	{"\x03,%d%d?",       "c"}, -- background only (stripped)
 	{"\x04%x%x%x%x%x%x", "h"}, -- hex
 	{"\x0f",             "r"}, -- reset
